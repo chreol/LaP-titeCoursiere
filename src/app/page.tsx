@@ -159,7 +159,7 @@ export default function Home() {
         </a>
         <button className="mobile-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen((open) => !open)}><span aria-hidden="true">{menuOpen ? '×' : '☰'}</span><span className="sr-only">{menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}</span></button>
         <nav id="main-navigation" className={menuOpen ? 'is-open' : ''} aria-label="Navigation principale">
-          <a href="#services" onClick={() => setMenuOpen(false)}>Services</a><a href="#tarifs" onClick={() => setMenuOpen(false)}>Tarifs</a><a href="#zones" onClick={() => setMenuOpen(false)}>Zones</a><a href="#videos" onClick={() => setMenuOpen(false)}>Vidéos</a><a href="#temoignages" onClick={() => setMenuOpen(false)}>Témoignages</a>
+          <a href="#services" onClick={() => setMenuOpen(false)}>Services</a><a href="#tarifs" onClick={() => setMenuOpen(false)}>Tarifs</a><a href="#zones" onClick={() => setMenuOpen(false)}>Zones</a><a href="#videos" onClick={() => setMenuOpen(false)}>Vidéos</a><a href="#temoignages" onClick={() => setMenuOpen(false)}>Témoignages</a><a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
         </nav>
         <a className="button button-small button-gold" href={whatsapp("Bonjour La P'Tite Coursière 👋🏾, je souhaite obtenir des informations sur vos services.")} target="_blank" rel="noreferrer"><WhatsAppIcon /> WhatsApp <span aria-hidden="true">↗</span></a>
       </header>
@@ -167,7 +167,8 @@ export default function Home() {
       <section className="hero" id="accueil">
         <div className="hero-copy">
           <p className="kicker">YAOUNDÉ · UNE AIDE QUI ARRIVE AU BON MOMENT</p>
-          <h1>Quand les tâches s&apos;accumulent,<br /><em>on vous aide à souffler.</em></h1>
+          <h1>Soufflez, on s&apos;occupe de tout <em>à Yaoundé.</em></h1>
+          <p className="hero-intro">Ménage, lessive, repas, courses et assistance à domicile. Une présence humaine, discrète et soignée.</p>
           <div className="hero-story" aria-label="L&apos;histoire de La P&apos;Tite Coursière">
             <p><strong>Tout commence par une réalité :</strong> entre le travail, les enfants, le linge, les courses et les repas, les journées deviennent vite trop pleines.</p>
             <p><strong>Alors une idée est née à Yaoundé :</strong> créer une présence de proximité, fiable et humaine, capable de prendre le relais quand vous en avez besoin.</p>
@@ -178,6 +179,16 @@ export default function Home() {
             <a className="text-link" href="#services">Découvrir les services <span aria-hidden="true">↓</span></a>
           </div>
           <div className="hero-meta"><span>Ouvert 7j/7</span><span>07h — 18h</span><span>Réponse rapide</span></div>
+          <ul className="trust-badges" aria-label="Nos engagements">
+            <li>Discrétion</li>
+            <li>Travail</li>
+            <li>Rigueur</li>
+          </ul>
+          <ul className="hero-stats" aria-label="Chiffres clés">
+            <li><strong>8</strong><span>services</span></li>
+            <li><strong>9</strong><span>quartiers</span></li>
+            <li><strong>7j/7</strong><span>à vos côtés</span></li>
+          </ul>
         </div>
         <div className="hero-art" aria-label="Espace réservé au visuel principal de La P'Tite Coursière">
           <button className="image-trigger hero-image-trigger" type="button" onClick={() => openLightbox(0)} aria-label="Agrandir le logo de La P'Tite Coursière"><Image className="hero-image hero-logo" src="/images/LOGO La P'tite Coursiere Fond Transparent.webp" alt="Logo La P'Tite Coursière" fill priority sizes="(max-width: 800px) 100vw, 50vw" /></button>
@@ -215,7 +226,7 @@ export default function Home() {
         <div className="trust-grid">{trustPoints.map(([title, text], index) => <div className="trust-item" key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{text}</p></div>)}</div>
       </section>
 
-      <section className="zones-section" id="zones"><div className="zones-copy"><p className="kicker">LÀ OÙ NOUS SOMMES</p><h2>Yaoundé,<br /><em>avec vous.</em></h2><p>Vous êtes dans un quartier voisin ? Contactez-nous, nous vérifierons ensemble la disponibilité.</p><p className="zone-list-text"><strong>Quartiers desservis :</strong> {zones.join(' · ')}</p><a className="button button-gold" href={whatsapp("Bonjour La P'Tite Coursière 👋🏾, je suis dans un quartier voisin de Yaoundé et je souhaite connaître vos disponibilités.")} target="_blank" rel="noreferrer"><WhatsAppIcon /> Vérifier ma zone <span aria-hidden="true">↗</span></a></div><div className="zone-map"><iframe title="Localisation de La P'Tite Coursière à Yaoundé" src="https://www.google.com/maps?q=Yaound%C3%A9%2C%20Cameroun&output=embed" loading="lazy" /><div className="map-overlay-label">Yaoundé · Cameroun</div></div></section>
+      <section className="zones-section" id="zones"><div className="zones-copy"><p className="kicker">LÀ OÙ NOUS SOMMES</p><h2>Yaoundé,<br /><em>avec vous.</em></h2><p>Vous êtes dans un quartier voisin ? Contactez-nous, nous vérifierons ensemble la disponibilité.</p><p className="zone-list-text"><strong>Quartiers desservis</strong></p><ul className="zone-pills">{zones.map((zone) => <li key={zone}>{zone}</li>)}</ul><a className="button button-gold" href={whatsapp("Bonjour La P'Tite Coursière 👋🏾, je suis dans un quartier voisin de Yaoundé et je souhaite connaître vos disponibilités.")} target="_blank" rel="noreferrer"><WhatsAppIcon /> Vérifier ma zone <span aria-hidden="true">↗</span></a></div><div className="zone-map"><iframe title="Localisation de La P'Tite Coursière à Yaoundé" src="https://www.google.com/maps?q=Yaound%C3%A9%2C%20Cameroun&output=embed" loading="lazy" /><div className="map-overlay-label">Yaoundé · Cameroun</div></div></section>
 
       <section className="video-section" id="videos"><div className="section-top"><div><p className="kicker">EN IMAGES</p><h2>Notre univers,<br /><em>en mouvement.</em></h2></div><p className="section-lead">Découvrez notre façon de prendre soin des maisons et des journées.</p></div><div className="video-grid"><iframe src="https://www.youtube-nocookie.com/embed/toDWlSwyXFM" title="Découvrez La P'Tite Coursière" loading="lazy" allowFullScreen /><iframe src="https://www.youtube-nocookie.com/embed/8cCSuJry_cg" title="Les services de La P'Tite Coursière" loading="lazy" allowFullScreen />{adminContent.videos.map((video) => <iframe key={video.id} src={videoEmbedUrl(video.url)} title={video.title} loading="lazy" allowFullScreen />)}</div></section>
 
@@ -225,7 +236,17 @@ export default function Home() {
 
       <section className="testimonials-section" id="temoignages" aria-labelledby="testimonials-title"><div className="section-top"><div><p className="kicker">L&apos;EXPÉRIENCE AU QUOTIDIEN</p><h2 id="testimonials-title">Le confort<br /><em>se partage.</em></h2></div><p className="section-lead">Des mots simples sur ce que nos clientes recherchent : du temps, du soin et une présence fiable.</p></div><div className="testimonials-marquee"><div className="testimonials-track"><div className="testimonials-grid">{allTestimonials.map(([quote, source, rating]) => <figure className="testimonial" key={`${quote}-${source}`}><blockquote>{quote}</blockquote>{rating > 0 && <div className="testimonial-stars" aria-label={`${rating} étoiles sur 5`}>{'★'.repeat(rating)}{'☆'.repeat(5 - rating)}</div>}<figcaption>{source}</figcaption></figure>)}</div><div className="testimonials-grid" aria-hidden="true">{allTestimonials.map(([quote, source, rating]) => <figure className="testimonial" key={`duplicate-${quote}-${source}`}><blockquote>{quote}</blockquote>{rating > 0 && <div className="testimonial-stars">{'★'.repeat(rating)}{'☆'.repeat(5 - rating)}</div>}<figcaption>{source}</figcaption></figure>)}</div></div></div><p className="testimonial-note">Avis présentés comme exemples éditoriaux, à remplacer par vos témoignages clients vérifiés.</p></section>
 
-      <footer className="site-footer"><div className="wordmark"><Image src="/images/LOGO La P'tite Coursiere Fond Transparent.webp" alt="Logo La P'Tite Coursière" width={43} height={43} className="footer-logo" /><span><strong>La P&apos;Tite Coursière</strong><small>Un produit de CHREOL EMPIRE SARL</small></span></div><p><a className="footer-contact" href={whatsapp("Bonjour La P'Tite Coursière 👋🏾, je souhaite obtenir des informations sur vos services.")} target="_blank" rel="noreferrer"><WhatsAppIcon /> WhatsApp · 671 290 827</a><br />Yaoundé, Cameroun</p><p>© {new Date().getFullYear()} La P&apos;Tite Coursière</p></footer>
+      <section className="faq-section" id="faq" aria-labelledby="faq-title">
+        <div className="section-top"><div><p className="kicker">QUESTIONS FRÉQUENTES</p><h2 id="faq-title">Avant de nous <em>écrire.</em></h2></div><p className="section-lead">Les réponses utiles pour réserver sans surprise, à Yaoundé.</p></div>
+        <div className="faq-list">
+          <details><summary>Comment réserver un service ?</summary><p>Écrivez-nous sur WhatsApp au 671 290 827 en décrivant votre besoin. Nous répondons rapidement avec un devis adapté.</p></details>
+          <details><summary>Quels quartiers sont couverts à Yaoundé ?</summary><p>Tam-Tam, Jouvence, Simbock, Mendong, Rond-Point Express, Acacia, Damas, Nsimeyong et Terre Rouge. Pour un quartier voisin, demandez-nous la disponibilité.</p></details>
+          <details><summary>Quels sont les horaires ?</summary><p>Le service est ouvert 7 jours sur 7, de 07h à 18h.</p></details>
+          <details><summary>Les tarifs sont-ils fixes ?</summary><p>Les montants affichés sont des prix de départ. Le coût exact peut varier selon le volume, la durée, le quartier et le besoin.</p></details>
+        </div>
+      </section>
+
+      <footer className="site-footer"><div className="wordmark"><Image src="/images/LOGO La P'tite Coursiere Fond Transparent.webp" alt="Logo La P'Tite Coursière" width={43} height={43} className="footer-logo" /><span><strong>La P&apos;Tite Coursière</strong><small>Un produit de CHREOL EMPIRE SARL</small></span></div><p><a className="footer-contact" href={whatsapp("Bonjour La P'Tite Coursière 👋🏾, je souhaite obtenir des informations sur vos services.")} target="_blank" rel="noreferrer"><WhatsAppIcon /> WhatsApp · 671 290 827</a><br />Yaoundé, Cameroun</p><p>© {new Date().getFullYear()} La P&apos;Tite Coursière</p><div className="footer-legal"><p>CHREOL EMPIRE SARL — La P&apos;Tite Coursière, services à la personne à Yaoundé (Cameroun) : ménage, lessive, repassage, vaisselle, repas, courses, coiffure enfant, transport et assistance quotidienne.</p><p>Horaires : 7j/7, de 07h à 18h. Contact : WhatsApp 671 290 827. Les prix indiqués sont des tarifs de départ, communiqués à titre indicatif, et ne valent pas devis ferme tant qu&apos;ils n&apos;ont pas été confirmés par message.</p><p>En écrivant sur WhatsApp, vous nous transmettez les informations utiles à votre demande. Nous les utilisons uniquement pour y répondre et organiser l&apos;intervention.</p></div></footer>
       <a className="floating-whatsapp" href={whatsapp("Bonjour La P'Tite Coursière 👋🏾, j'ai besoin d'aide et je souhaite avoir plus d'informations sur vos services.")} target="_blank" rel="noreferrer" aria-label="Contacter La P'Tite Coursière sur WhatsApp"><WhatsAppIcon /><b>Besoin d&apos;aide ?</b></a>
       {lightboxIndex !== null && <div className="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu de l'image" onMouseDown={(event) => { if (event.target === event.currentTarget) closeLightbox(); }} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}><button className="lightbox-close" type="button" onClick={closeLightbox} aria-label="Fermer l'aperçu">X</button><button className="lightbox-arrow lightbox-prev" type="button" onClick={() => moveLightbox(-1)} aria-label="Image précédente">‹</button><div className="lightbox-content"><Image src={lightboxImages[lightboxIndex][0]} alt={lightboxImages[lightboxIndex][1]} width={1400} height={1000} className="lightbox-image" style={{ transform: `scale(${zoom})` }} priority unoptimized={lightboxImages[lightboxIndex][0].startsWith('data:')} /><p>{lightboxImages[lightboxIndex][1]}</p></div><button className="lightbox-arrow lightbox-next" type="button" onClick={() => moveLightbox(1)} aria-label="Image suivante">›</button><div className="lightbox-controls"><button type="button" onClick={() => setZoom((current) => Math.max(.75, current - .25))} aria-label="Réduire le zoom">−</button><span>{Math.round(zoom * 100)}%</span><button type="button" onClick={() => setZoom((current) => Math.min(2.5, current + .25))} aria-label="Augmenter le zoom">+</button></div></div>}
     </main>
