@@ -126,18 +126,16 @@ export default function AdminPage() {
   };
 
   const saveToGithub = async () => {
-    if (!githubToken.trim()) {
-      setNotice('Saisissez le jeton administrateur configuré sur Vercel.');
-      return;
-    }
     setSyncing(true);
     try {
-      const response = await fetch('/api/content', { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${githubToken.trim()}` }, body: JSON.stringify(content) });
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      if (githubToken.trim()) headers.Authorization = `Bearer ${githubToken.trim()}`;
+      const response = await fetch('/api/content', { method: 'PUT', headers, body: JSON.stringify(content) });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'Enregistrement GitHub impossible');
-      setNotice('Contenu enregistré sur GitHub. Vercel va lancer le déploiement.');
+      if (!response.ok) throw new Error(result.error || 'Enregistrement impossible');
+      setNotice(result.storage === 'local' ? 'Contenu publié pour les autres visiteurs de ce serveur.' : 'Contenu enregistré sur GitHub. Vercel va lancer le déploiement.');
     } catch (error) {
-      setNotice(error instanceof Error ? error.message : 'Enregistrement GitHub impossible.');
+      setNotice(error instanceof Error ? error.message : 'Enregistrement impossible.');
     } finally {
       setSyncing(false);
     }
@@ -171,7 +169,7 @@ export default function AdminPage() {
               <label>Nom ou prénom<input value={testimonial.author} onChange={(event) => setTestimonial({ ...testimonial, author: event.target.value })} placeholder="Ex. Sandrine" required /></label>
               <label>Quartier<input value={testimonial.location} onChange={(event) => setTestimonial({ ...testimonial, location: event.target.value })} placeholder="Yaoundé" /></label>
               <label>Note<select value={testimonial.rating} onChange={(event) => setTestimonial({ ...testimonial, rating: Number(event.target.value) })}><option value={5}>★★★★★ · 5/5</option><option value={4}>★★★★☆ · 4/5</option><option value={3}>★★★☆☆ · 3/5</option><option value={2}>★★☆☆☆ · 2/5</option><option value={1}>★☆☆☆☆ · 1/5</option></select></label>
-              <button className="admin-submit" type="submit">Publier le témoignage</button>
+              <button className="admin-submit" type="submit">Ajouter au brouillon</button>
             </form>
             <div className="admin-list">{content.testimonials.map((item) => <div className="admin-list-item" key={item.id}><div><strong>« {item.quote} »</strong><span className="admin-stars" aria-label={`${item.rating || 0} étoiles sur 5`}>{'★'.repeat(item.rating || 0)}{'☆'.repeat(5 - (item.rating || 0))}</span><span>{item.author} · {item.location}</span></div><button type="button" onClick={() => removeItem('testimonials', item.id)} aria-label={`Supprimer le témoignage de ${item.author}`}>Supprimer</button></div>)}</div>
           </section>
@@ -183,7 +181,7 @@ export default function AdminPage() {
               <label>Ou charger depuis l&apos;ordinateur<input type="file" accept="image/*" onChange={handleImageUpload} /></label>
               <label>Description de l&apos;image<input value={image.alt} onChange={(event) => setImage({ ...image, alt: event.target.value })} placeholder="Une intervention soignée" required /></label>
               {image.src && <Image className="admin-image-preview" src={image.src} alt="Aperçu du nouveau visuel" width={720} height={360} unoptimized />}
-              <button className="admin-submit" type="submit">Ajouter à la galerie</button>
+              <button className="admin-submit" type="submit">Ajouter au brouillon</button>
             </form>
             <div className="admin-list">{content.images.map((item) => <div className="admin-list-item" key={item.id}><div className="admin-media-row"><Image src={item.src} alt="" width={44} height={44} unoptimized /><span>{item.alt}</span></div><button type="button" onClick={() => removeItem('images', item.id)} aria-label={`Supprimer ${item.alt}`}>Supprimer</button></div>)}</div>
           </section>
@@ -193,13 +191,13 @@ export default function AdminPage() {
             <form className="admin-form" onSubmit={addVideo}>
               <label>Titre de la vidéo<input value={video.title} onChange={(event) => setVideo({ ...video, title: event.target.value })} placeholder="Notre dernière intervention" required /></label>
               <label>Lien YouTube ou vidéo<input type="url" value={video.url} onChange={(event) => setVideo({ ...video, url: event.target.value })} placeholder="https://www.youtube.com/watch?v=..." required /></label>
-              <button className="admin-submit" type="submit">Ajouter la vidéo</button>
+              <button className="admin-submit" type="submit">Ajouter au brouillon</button>
             </form>
             <div className="admin-list">{content.videos.map((item) => <div className="admin-list-item" key={item.id}><div><strong>{item.title}</strong><span>{item.url}</span></div><button type="button" onClick={() => removeItem('videos', item.id)} aria-label={`Supprimer ${item.title}`}>Supprimer</button></div>)}</div>
           </section>
         </div>
 
-        <p className="admin-footnote">Cette version stocke les contenus dans le navigateur. Pour une administration accessible à plusieurs appareils et protégée par mot de passe, une base de données et une authentification devront être connectées.</p>
+        <p className="admin-footnote">Ajouter un élément l&apos;enregistre dans ce navigateur seulement. « Enregistrer sur GitHub » publie le fichier que les autres visiteurs lisent. Avec les jetons Vercel, cela part sur GitHub. Sans ces jetons, le serveur de développement partage le fichier entre navigateurs. En production, le jeton reste obligatoire.</p>
       </div>
     </main>
   );
